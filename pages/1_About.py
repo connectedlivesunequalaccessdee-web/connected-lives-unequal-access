@@ -14,6 +14,322 @@ page_hero(
     "the design principles and elements applied throughout.",
 )
 
+# ---------------------------------------------------- Meet the Creator
+st.write("")
+section_header(
+    "Creator profile",
+    "Meet the Creator",
+    "Academic background, motivation behind Connected Lives, Unequal Access, "
+    "and what visitors can explore across the website.",
+)
+
+st.markdown(
+    """<style>
+.creator-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  margin-bottom: .4rem;
+}
+.creator-card-bar {
+  height: 5px;
+  background: linear-gradient(90deg, var(--navy) 0%, var(--blue) 52%, var(--purple) 100%);
+}
+.creator-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 320px) 1fr;
+}
+.creator-aside {
+  background: linear-gradient(165deg, #F7F9FF 0%, #F3EEFE 100%);
+  border-right: 1px solid var(--line);
+  padding: 1.7rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  min-width: 0;
+}
+.creator-id-top {
+  display: flex;
+  align-items: center;
+  gap: .95rem;
+  flex-wrap: wrap;
+}
+.creator-avatar {
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 1.45rem;
+  letter-spacing: .04em;
+  color: #fff;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 58%, var(--purple) 100%);
+  box-shadow: 0 12px 26px rgba(37, 99, 235, .24);
+  border: 2px solid rgba(255, 255, 255, .9);
+}
+.creator-id-meta {
+  min-width: 0;
+  flex: 1 1 160px;
+}
+.creator-card .creator-id-meta .chip {
+  margin: 0 0 .4rem;
+}
+.creator-card h3.creator-name {
+  margin: 0;
+  font-size: 1.24rem;
+  color: var(--navy);
+  line-height: 1.2;
+}
+.creator-card p.creator-role {
+  margin: .22rem 0 0;
+  font-size: .84rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.creator-details {
+  background: rgba(255, 255, 255, .86);
+  border: 1px solid #DCE4F8;
+  border-radius: 14px;
+  padding: .3rem 1rem;
+}
+.creator-detail-row {
+  padding: .68rem 0;
+  border-top: 1px solid var(--line);
+}
+.creator-detail-row:first-child {
+  border-top: none;
+}
+.creator-detail-label {
+  display: block;
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: .18rem;
+}
+.creator-detail-value {
+  display: block;
+  font-size: .92rem;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.creator-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem;
+  margin-top: auto;
+}
+.creator-main {
+  padding: 1.7rem 1.85rem;
+  min-width: 0;
+}
+.creator-subkicker {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin: 0 0 .45rem;
+}
+.creator-subkicker::before {
+  content: "";
+  width: 18px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--purple));
+}
+.creator-card h3.creator-heading {
+  margin: 0 0 .75rem;
+  font-size: 1.2rem;
+  color: var(--navy);
+}
+.creator-card p.creator-bio {
+  margin: 0 0 .85rem;
+  color: var(--text);
+  font-size: .98rem;
+  line-height: 1.72;
+}
+.creator-divider {
+  height: 1px;
+  background: var(--line);
+  margin: 1.2rem 0 1.15rem;
+}
+.creator-explore-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: .85rem;
+  margin-top: .55rem;
+}
+.creator-topic {
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: .95rem 1.05rem;
+  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+.creator-topic:hover {
+  transform: translateY(-2px);
+  border-color: #C6D5F2;
+  box-shadow: 0 10px 24px rgba(20, 33, 61, .07);
+}
+.creator-topic.wide {
+  grid-column: 1 / -1;
+  background: linear-gradient(160deg, #F7F9FF, #F3EEFE);
+  border-color: #DCE4F8;
+}
+.creator-topic-head {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin-bottom: .38rem;
+}
+.creator-topic-icon {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .95rem;
+  background: linear-gradient(135deg, #E8EEFF, #F1EAFE);
+}
+.creator-card h4.creator-topic-title {
+  margin: 0;
+  font-size: .93rem;
+  color: var(--navy);
+  line-height: 1.3;
+}
+.creator-card p.creator-topic-text {
+  margin: 0;
+  font-size: .87rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+@media (max-width: 900px) {
+  .creator-layout {
+    grid-template-columns: 1fr;
+  }
+  .creator-aside {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    padding: 1.4rem 1.25rem;
+  }
+  .creator-main {
+    padding: 1.4rem 1.25rem;
+  }
+}
+@media (max-width: 600px) {
+  .creator-explore-grid {
+    grid-template-columns: 1fr;
+  }
+  .creator-card {
+    border-radius: 18px;
+  }
+  .creator-aside,
+  .creator-main {
+    padding: 1.2rem 1.1rem;
+  }
+}
+</style>
+<section class="creator-card" aria-label="Meet the Creator – About Me">
+<div class="creator-card-bar"></div>
+<div class="creator-layout">
+<aside class="creator-aside">
+<div class="creator-id-top">
+<div class="creator-avatar" aria-hidden="true">DS</div>
+<div class="creator-id-meta">
+<span class="chip">Creator &amp; Researcher</span>
+<h3 class="creator-name">Depinder Singh</h3>
+<p class="creator-role">Postgraduate Digital Media Student</p>
+</div>
+</div>
+<div class="creator-details">
+<div class="creator-detail-row">
+<span class="creator-detail-label">Name</span>
+<span class="creator-detail-value">Depinder Singh</span>
+</div>
+<div class="creator-detail-row">
+<span class="creator-detail-label">Student ID</span>
+<span class="creator-detail-value">NF3003309</span>
+</div>
+<div class="creator-detail-row">
+<span class="creator-detail-label">Programme</span>
+<span class="creator-detail-value">Master of Arts in Digital Media and Global Communication</span>
+</div>
+</div>
+<div class="creator-tags">
+<span class="chip">Digital Inequality</span>
+<span class="chip">Social Media</span>
+<span class="chip">Digital Culture</span>
+<span class="chip">Digital Literacy</span>
+</div>
+</aside>
+<div class="creator-main">
+<div class="creator-subkicker">Academic background &amp; purpose</div>
+<h3 class="creator-heading">Bridging digital media research and everyday life</h3>
+<p class="creator-bio">
+I am <strong>Depinder Singh</strong> (Student ID: <strong>NF3003309</strong>), a postgraduate student pursuing the <strong>Master of Arts in Digital Media and Global Communication</strong>. My academic studies focus on how digital technologies, networked platforms and global communication flows reshape opportunities, relationships and cultural life across contemporary society.
+</p>
+<p class="creator-bio">
+I developed <strong>Connected Lives, Unequal Access</strong> to translate academic research into a clear, accessible and thoughtfully structured digital experience. Rather than viewing the internet purely as technical infrastructure, this website examines the human, educational and cultural realities behind digital participation—encouraging critical reflection, inclusion and informed engagement online.
+</p>
+<div class="creator-divider"></div>
+<div class="creator-subkicker">What visitors will explore</div>
+<div class="creator-explore-grid">
+<div class="creator-topic">
+<div class="creator-topic-head">
+<span class="creator-topic-icon" aria-hidden="true">🌍</span>
+<h4 class="creator-topic-title">Digital inequality and unequal access</h4>
+</div>
+<p class="creator-topic-text">How disparities in internet connectivity, devices, affordability and digital literacy create unequal barriers to education, employment and civic services.</p>
+</div>
+<div class="creator-topic">
+<div class="creator-topic-head">
+<span class="creator-topic-icon" aria-hidden="true">💬</span>
+<h4 class="creator-topic-title">Social networking: Facebook &amp; Instagram</h4>
+</div>
+<p class="creator-topic-text">How major social platforms influence everyday interaction, visual self-presentation and public debate alongside risks like misinformation, privacy concerns and comparison.</p>
+</div>
+<div class="creator-topic">
+<div class="creator-topic-head">
+<span class="creator-topic-icon" aria-hidden="true">🤝</span>
+<h4 class="creator-topic-title">Online communities &amp; digital relationships</h4>
+</div>
+<p class="creator-topic-text">How messaging channels, groups and collaborative tools build belonging and support across distance while reshaping expectations of connection.</p>
+</div>
+<div class="creator-topic">
+<div class="creator-topic-head">
+<span class="creator-topic-icon" aria-hidden="true">🎭</span>
+<h4 class="creator-topic-title">Cultural identity &amp; societal impact</h4>
+</div>
+<p class="creator-topic-text">How memes, viral trends, algorithmic feeds and globalisation shape shared values, cultural expression and identity in a connected world.</p>
+</div>
+<div class="creator-topic wide">
+<div class="creator-topic-head">
+<span class="creator-topic-icon" aria-hidden="true">🧭</span>
+<h4 class="creator-topic-title">Responsible digital participation and digital awareness</h4>
+</div>
+<p class="creator-topic-text">How critical digital literacy, ethical online habits, privacy protection and inclusive design support safer, fairer and more thoughtful participation for every user.</p>
+</div>
+</div>
+</div>
+</div>
+</section>""",
+    unsafe_allow_html=True,
+)
+
 # ------------------------------------------------------------ A. About
 st.write("")
 section_header(
